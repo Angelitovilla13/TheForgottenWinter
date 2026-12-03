@@ -1,0 +1,245 @@
+[gd_scene format=3 uid="uid://drabm26vcdeqw"]
+
+[ext_resource type="Texture2D" uid="uid://ortjjvmddeai" path="res://assets/Backgrounds/salanoche.jpeg" id="1_0sm88"]
+[ext_resource type="Script" uid="uid://e6ec4d350083" path="res://escenas/sala.gd" id="1_5oesj"]
+[ext_resource type="PackedScene" uid="uid://d1x4m5r3nx4dr" path="res://escenas/Jugador.tscn" id="2_3mb2o"]
+[ext_resource type="Texture2D" uid="uid://uovolvpyfesv" path="res://assets/luz_radial.tres" id="3_r1177"]
+[ext_resource type="Script" uid="uid://bg4isdfl4s5nd" path="res://scripts/puerta_pasillo.gd" id="4_y30om"]
+[ext_resource type="Texture2D" uid="uid://ccuep8bv0m518" path="res://assets/objetos/llaveoculta.png" id="6_ej1n1"]
+[ext_resource type="AudioStream" uid="uid://m76l4ko5xw0u" path="res://assets/sonidos/sonidomisterioso.mp3" id="7_ruido_arriba"]
+[ext_resource type="PackedScene" path="res://escenas/secuencia_final_cap1.tscn" id="8_final_cap1"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_nieve_unshaded"]
+light_mode = 1
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nieve_sala_ventana"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(68, 90, 1)
+gravity = Vector3(0, 35, 0)
+scale_min = 1.2
+scale_max = 2.5
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nieve_sala_puerta"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(56, 108, 1)
+gravity = Vector3(0, 35, 0)
+scale_min = 1.2
+scale_max = 2.5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(40, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5oesj"]
+size = Vector2(100, 75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ej1n1"]
+size = Vector2(140, 75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8bquv"]
+size = Vector2(110, 75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g3tfo"]
+size = Vector2(110, 75)
+
+[node name="Sala" type="Node2D" unique_id=2053501168]
+y_sort_enabled = true
+script = ExtResource("1_5oesj")
+
+[node name="Fondo" type="Sprite2D" parent="." unique_id=236576071]
+z_index = -1
+position = Vector2(577, 325.24994)
+scale = Vector2(1.125, 1.1304728)
+texture = ExtResource("1_0sm88")
+
+[node name="MascaraNieveVentana" type="Polygon2D" parent="." unique_id=1982736601]
+visible = false
+clip_children = 1
+position = Vector2(430, 202)
+polygon = PackedVector2Array(-65, -90, 66, -68, 66, 88, -65, 88)
+
+[node name="NieveVentana" type="GPUParticles2D" parent="MascaraNieveVentana" unique_id=1982736602]
+modulate = Color(0.95, 0.98, 1, 0.95)
+material = SubResource("CanvasItemMaterial_nieve_unshaded")
+emitting = false
+amount = 100
+preprocess = 2.0
+visibility_rect = Rect2(-200, -200, 400, 400)
+process_material = SubResource("ParticleProcessMaterial_nieve_sala_ventana")
+
+[node name="MascaraNievePuerta" type="Polygon2D" parent="." unique_id=1982736603]
+visible = false
+clip_children = 1
+position = Vector2(211, 190)
+polygon = PackedVector2Array(-55, -108, 55, -90, 55, 104, -55, 108)
+
+[node name="NievePuerta" type="GPUParticles2D" parent="MascaraNievePuerta" unique_id=1982736604]
+modulate = Color(0.95, 0.98, 1, 0.95)
+material = SubResource("CanvasItemMaterial_nieve_unshaded")
+emitting = false
+amount = 95
+preprocess = 2.0
+visibility_rect = Rect2(-200, -200, 400, 400)
+process_material = SubResource("ParticleProcessMaterial_nieve_sala_puerta")
+
+[node name="Limites" type="StaticBody2D" parent="." unique_id=1360074869]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Limites" unique_id=1014421575]
+visible = false
+polygon = PackedVector2Array(13, 603, 138, 565, 125, 545, 322, 488, 474, 517, 650, 437, 812, 444, 843, 426, 962, 436, 1033, 455, 1055, 459, 1107, 515, 1122, 529, 1067, 554, 1123, 644, 1142, 644, 1148, 15, 10, 10)
+
+[node name="ColisionMesitaSala" type="StaticBody2D" parent="." unique_id=1982737050]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ColisionMesitaSala" unique_id=1982737051]
+visible = false
+polygon = PackedVector2Array(622, 514, 856, 498, 866, 515, 816, 578, 622, 554)
+
+[node name="Jugador" parent="." unique_id=1888189776 instance=ExtResource("2_3mb2o")]
+y_sort_enabled = true
+position = Vector2(202, 446)
+scale = Vector2(0.6, 0.6)
+
+[node name="ParcheMesitaCentro" type="Polygon2D" parent="." unique_id=1982737001]
+position = Vector2(738, 397)
+texture = ExtResource("1_0sm88")
+polygon = PackedVector2Array(-130, 87, -86, 59, -80, 52, -68, 50, -49, 51, -42, 55, -54, 37, -66, 15, -48, -6, -20, -11, 6, 3, 9, 27, 33, 19, 82, 23, 82, 42, 137, 44, 137, 57, 130, 61, 128, 117, 111, 117, 111, 79, 83, 110, 83, 122, 80, 181, 58, 181, 58, 161, -89, 138, -90, 158, -115, 158, -117, 100, -130, 98)
+uv = PackedVector2Array(539.56, 425.93, 578.67, 401.16, 584, 394.97, 594.67, 393.2, 611.56, 394.08, 617.78, 397.62, 607.11, 381.7, 596.44, 362.24, 612.44, 343.66, 637.33, 339.24, 660.44, 351.62, 663.11, 372.85, 684.44, 365.78, 728, 369.31, 728, 386.12, 776.89, 387.89, 776.89, 399.39, 770.67, 402.93, 768.89, 452.47, 753.78, 452.47, 753.78, 418.85, 728.89, 446.27, 728.89, 456.89, 726.22, 509.08, 706.67, 509.08, 706.67, 491.39, 576, 471.04, 575.11, 488.73, 552.89, 488.73, 551.11, 437.43, 539.56, 435.66)
+
+[node name="ModulacionNoche" type="CanvasModulate" parent="." unique_id=237534501]
+color = Color(0.48, 0.48, 0.62, 1)
+
+[node name="LuzLampara" type="PointLight2D" parent="." unique_id=736794064]
+position = Vector2(983, 255)
+color = Color(1, 0.81960785, 0.45882353, 1)
+energy = 1.3
+texture = ExtResource("3_r1177")
+texture_scale = 6.84
+
+[node name="LuzLuna" type="PointLight2D" parent="." unique_id=1818685067]
+position = Vector2(230, 151)
+color = Color(0.84705883, 0.9098039, 1, 1)
+energy = 1.3
+texture = ExtResource("3_r1177")
+texture_scale = 3.0
+
+[node name="LuzLuna" type="PointLight2D" parent="LuzLuna" unique_id=663566863]
+position = Vector2(211, 59)
+color = Color(0.84705883, 0.9098039, 1, 1)
+energy = 1.3
+texture = ExtResource("3_r1177")
+texture_scale = 3.0
+
+[node name="PuertaPasillo" type="Area2D" parent="." unique_id=1014238126]
+position = Vector2(621, -73)
+priority = 1
+script = ExtResource("4_y30om")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PuertaPasillo" unique_id=556711332]
+position = Vector2(447, 502)
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[node name="InspeccionSala" type="CanvasLayer" parent="." unique_id=130368854]
+layer = 10
+visible = false
+
+[node name="FondoOscuro" type="ColorRect" parent="InspeccionSala" unique_id=390866976]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.75)
+
+[node name="ImagenInspeccion" type="TextureRect" parent="InspeccionSala" unique_id=180670813]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ContenedorLlave" type="AspectRatioContainer" parent="InspeccionSala" unique_id=121095538]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+ratio = 1.7777778
+
+[node name="AreaRelativaLibro" type="Control" parent="InspeccionSala/ContenedorLlave" unique_id=742652261]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BotonLlaveLibro" type="TextureButton" parent="InspeccionSala/ContenedorLlave/AreaRelativaLibro" unique_id=854299926]
+visible = false
+modulate = Color(0.94, 0.84, 0.7, 1)
+layout_mode = 0
+anchor_left = 0.55
+anchor_top = 0.44
+anchor_right = 0.69
+anchor_bottom = 0.74
+rotation = -0.55
+pivot_offset_ratio = Vector2(0.5, 0.5)
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_ej1n1")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="AreaSaco" type="Area2D" parent="." unique_id=926249800]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaSaco" unique_id=1216529945]
+position = Vector2(95, 595)
+shape = SubResource("RectangleShape2D_5oesj")
+
+[node name="Line2D" type="Line2D" parent="AreaSaco" unique_id=1074053128]
+points = PackedVector2Array(32, 122, 16, 154, 5, 208, 4, 308, 5, 374, 38, 383, 49, 362, 74, 337, 58, 249, 46, 172)
+closed = true
+width = 1.0
+default_color = Color(0.95, 0.95, 1, 0.9)
+
+[node name="AreaPuertaSalida" type="Area2D" parent="." unique_id=992966922]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaPuertaSalida" unique_id=936827897]
+position = Vector2(225, 550)
+shape = SubResource("RectangleShape2D_ej1n1")
+
+[node name="Line2D" type="Line2D" parent="AreaPuertaSalida" unique_id=528216679]
+visible = false
+points = PackedVector2Array(131, 28, 295, 76, 295, 493, 131, 543)
+closed = true
+width = 1.0
+default_color = Color(0.95, 0.95, 1, 0.9)
+
+[node name="AreaCojinSala" type="Area2D" parent="." unique_id=663090967]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaCojinSala" unique_id=1484394555]
+position = Vector2(425, 525)
+shape = SubResource("RectangleShape2D_8bquv")
+
+[node name="Line2D" type="Line2D" parent="AreaCojinSala" unique_id=1698382361]
+visible = false
+position = Vector2(1, -1)
+points = PackedVector2Array(388, 361, 407, 356, 415, 355, 419, 351, 432, 344, 436, 349, 449, 366, 464, 391, 459, 391, 448, 384, 431, 383, 398, 379)
+closed = true
+width = 1.0
+default_color = Color(0.95, 0.95, 1, 0.9)
+
+[node name="AreaLibroLlaveSala" type="Area2D" parent="." unique_id=688575384]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaLibroLlaveSala" unique_id=116811717]
+position = Vector2(670, 575)
+shape = SubResource("RectangleShape2D_g3tfo")
+
+[node name="Line2D" type="Line2D" parent="AreaLibroLlaveSala" unique_id=1634851655]
+visible = false
+z_index = 1
+points = PackedVector2Array(710, 516, 783, 525, 759, 544, 688, 535, 688, 527)
+closed = true
+width = 1.0
+default_color = Color(0.95, 0.95, 1, 0.9)
+
+[node name="SonidoRuidoArriba" type="AudioStreamPlayer" parent="." unique_id=1982736451]
+stream = ExtResource("7_ruido_arriba")
+volume_db = -14.0
+
+[node name="SecuenciaFinalCap1" parent="." unique_id=1982736605 instance=ExtResource("8_final_cap1")]
+
+[connection signal="body_entered" from="PuertaPasillo" to="PuertaPasillo" method="_on_body_entered"]

@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://dr1b8ilkq7oq1"]
+
+[ext_resource type="Script" uid="uid://dw5vs8l2blwbe" path="res://scripts/main.gd" id="1_68mvh"]
+[ext_resource type="Script" uid="uid://bbkb2180pkjme" path="res://scripts/menu_buttons.gd" id="2_menu"]
+[ext_resource type="Texture2D" uid="uid://mdgtm57shrtw" path="res://assets/ui/cursor.png" id="3_cur"]
+[ext_resource type="Texture2D" uid="uid://c76x5vgbcqjns" path="res://assets/ui/continuar.png" id="4_cont"]
+[ext_resource type="Texture2D" uid="uid://b6va1kqgh6f7j" path="res://assets/ui/nueva_partida.png" id="5_new"]
+[ext_resource type="Texture2D" uid="uid://cdq8c2kwt43rh" path="res://assets/ui/ajustes.png" id="6_opt"]
+[ext_resource type="Texture2D" uid="uid://clx3qiuinrxuh" path="res://assets/ui/salir.png" id="7_exit"]
+[ext_resource type="Texture2D" uid="uid://cd2ggsvpspekc" path="res://assets/menufondo.jpg" id="8_fondo"]
+[ext_resource type="Texture2D" uid="uid://dwe7aaunbrgwa" path="res://assets/menulogo.jpg" id="9_logo"]
+[ext_resource type="AudioStream" uid="uid://bm8jjipax2vfe" path="res://assets/sonidos/vientoafuera.mp3" id="10_viento"]
+[ext_resource type="PackedScene" path="res://escenas/MenuAjustes.tscn" id="11_ajustes"]
+
+[sub_resource type="Shader" id="Shader_logo_transparente"]
+code = "shader_type canvas_item;
+
+void fragment() {
+	vec4 tex = texture(TEXTURE, UV);
+	float lum = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
+	float alpha = smoothstep(0.18, 0.38, lum);
+	vec3 col = mix(vec3(0.88, 0.91, 0.96), vec3(0.98, 0.98, 1.0), smoothstep(0.35, 0.72, lum));
+	COLOR = vec4(col, alpha * COLOR.a);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_logo"]
+shader = SubResource("Shader_logo_transparente")
+
+[node name="Node2D" type="Control" unique_id=592075600]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_68mvh")
+
+[node name="FondoPortada" type="TextureRect" parent="." unique_id=1551732334]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_fondo")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="VeloAtmosfera" type="ColorRect" parent="." unique_id=1225114216]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.05, 0.1, 0.5)
+
+[node name="Nieve" type="CPUParticles2D" parent="." unique_id=553556214]
+position = Vector2(576, -12)
+amount = 160
+lifetime = 9.0
+preprocess = 6.0
+speed_scale = 0.65
+randomness = 0.7
+emission_shape = 3
+emission_rect_extents = Vector2(640, 10)
+gravity = Vector2(-14, 30)
+initial_velocity_min = 6.0
+initial_velocity_max = 18.0
+scale_amount_min = 1.2
+scale_amount_max = 3.2
+color = Color(0.94, 0.97, 1, 0.68)
+
+[node name="LogoTitulo" type="TextureRect" parent="." unique_id=1589101801]
+material = SubResource("ShaderMaterial_logo")
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -460.0
+offset_top = 12.0
+offset_right = 460.0
+offset_bottom = 528.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("9_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MenuPrincipal" type="Control" parent="." unique_id=298809141]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = 56.0
+offset_right = 170.0
+offset_bottom = 276.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_menu")
+
+[node name="Cursor" type="TextureRect" parent="MenuPrincipal" unique_id=1477402704]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("3_cur")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ButtonsContainer" type="VBoxContainer" parent="MenuPrincipal" unique_id=1829759734]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="BtnContinuar" type="TextureButton" parent="MenuPrincipal/ButtonsContainer" unique_id=835270171]
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("4_cont")
+
+[node name="BtnNuevaPartida" type="TextureButton" parent="MenuPrincipal/ButtonsContainer" unique_id=555832709]
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("5_new")
+
+[node name="BtnAjustes" type="TextureButton" parent="MenuPrincipal/ButtonsContainer" unique_id=219974976]
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_opt")
+
+[node name="BtnSalir" type="TextureButton" parent="MenuPrincipal/ButtonsContainer" unique_id=475018232]
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("7_exit")
+
+[node name="SonidoVientoMenu" type="AudioStreamPlayer" parent="." unique_id=1589101785]
+stream = ExtResource("10_viento")
+volume_db = -18.0
+bus = &"SFX"
+
+[node name="MenuAjustes" parent="." unique_id=1589101802 instance=ExtResource("11_ajustes")]
+
+[node name="FadeSalida" type="ColorRect" parent="." unique_id=1589101803]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

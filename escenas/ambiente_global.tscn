@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ambiente_global.gd" id="1_script"]
+[ext_resource type="AudioStream" uid="uid://bm8jjipax2vfe" path="res://assets/sonidos/vientoafuera.mp3" id="2_viento"]
+[ext_resource type="AudioStream" uid="uid://bfy3ix3yukg7t" path="res://assets/sonidos/maderacrujiente.mp3" id="3_crujido"]
+[ext_resource type="AudioStream" uid="uid://crxpywyrod7wx" path="res://assets/sonidos/ritmocardiaco.mp3" id="4_latido"]
+[ext_resource type="AudioStream" uid="uid://bvfxgltdkdi2q" path="res://assets/sonidos/cancionfondoinicionew.mp3" id="5_musica_inicio"]
+[ext_resource type="AudioStream" uid="uid://bqi4056fu0njg" path="res://assets/sonidos/cancionfondofinalnew.mp3" id="6_musica_final"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/vientonievefinal.mp3" id="7_viento_final"]
+
+[sub_resource type="Environment" id="Environment_brillo"]
+background_mode = 3
+background_canvas_max_layer = 40
+adjustment_enabled = true
+adjustment_brightness = 1.0
+
+[node name="AmbienteGlobal" type="Node"]
+script = ExtResource("1_script")
+
+[node name="MusicaInicio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_musica_inicio")
+volume_db = -40.0
+bus = &"Music"
+
+[node name="MusicaFinal" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_musica_final")
+volume_db = -40.0
+bus = &"Music"
+
+[node name="SonidoViento" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_viento")
+volume_db = -40.0
+bus = &"SFX"
+
+[node name="SonidoVientoFinal" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_viento_final")
+volume_db = -40.0
+bus = &"SFX"
+
+[node name="SonidoCrujido" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_crujido")
+volume_db = -18.0
+bus = &"SFX"
+
+[node name="SonidoLatido" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_latido")
+volume_db = -28.0
+bus = &"SFX"
+
+[node name="TimerCrujido" type="Timer" parent="."]
+one_shot = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_brillo")

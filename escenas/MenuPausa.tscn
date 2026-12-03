@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menu_pausa.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://escenas/MenuAjustes.tscn" id="2_ajustes"]
+
+[node name="MenuPausa" type="CanvasLayer"]
+process_mode = 3
+layer = 140
+visible = false
+script = ExtResource("1_script")
+
+[node name="FondoSemitransparente" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="Centro" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ContenedorPausa" type="VBoxContainer" parent="Centro"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="TituloPausa" type="Label" parent="Centro/ContenedorPausa"]
+layout_mode = 2
+text = "P A U S A"
+horizontal_alignment = 1
+
+[node name="Separador" type="HSeparator" parent="Centro/ContenedorPausa"]
+layout_mode = 2
+
+[node name="BtnReanudar" type="Button" parent="Centro/ContenedorPausa"]
+custom_minimum_size = Vector2(270, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+text = "REANUDAR"
+
+[node name="BtnAjustes" type="Button" parent="Centro/ContenedorPausa"]
+custom_minimum_size = Vector2(270, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+text = "AJUSTES"
+
+[node name="BtnVolverMenu" type="Button" parent="Centro/ContenedorPausa"]
+custom_minimum_size = Vector2(270, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+text = "VOLVER AL MENÚ"
+
+[node name="BtnSalir" type="Button" parent="Centro/ContenedorPausa"]
+custom_minimum_size = Vector2(270, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+text = "SALIR DEL JUEGO"
+
+[node name="MenuAjustes" parent="." instance=ExtResource("2_ajustes")]

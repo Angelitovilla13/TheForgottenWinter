@@ -1,0 +1,185 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/escena_candado.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://3gdve3lbqyqj" path="res://assets/objetos/candadobaul.png" id="2_candado"]
+[ext_resource type="AudioStream" uid="uid://dl2i3kubj4k82" path="res://assets/sonidos/sonidovueltadigito.mp3" id="3_giro"]
+[ext_resource type="AudioStream" uid="uid://cdqgob54ixhhy" path="res://assets/sonidos/desbloqueocandado.mp3" id="4_desbloqueo"]
+
+[node name="EscenaCandado" type="CanvasLayer"]
+layer = 15
+visible = false
+script = ExtResource("1_script")
+
+[node name="FondoOscuro" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.8)
+
+[node name="ContenedorCandado" type="AspectRatioContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+ratio = 1.776833
+
+[node name="AreaCandado" type="Control" parent="ContenedorCandado"]
+layout_mode = 2
+
+[node name="ImagenCandado" type="TextureRect" parent="ContenedorCandado/AreaCandado"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_candado")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CapaRuedas" type="Control" parent="ContenedorCandado/AreaCandado"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BotonArriba0" type="Button" parent="ContenedorCandado/AreaCandado/CapaRuedas"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4565
+anchor_top = 0.54
+anchor_right = 0.482
+anchor_bottom = 0.586
+text = "▲"
+
+[node name="VentanaRueda0" type="Control" parent="ContenedorCandado/AreaCandado/CapaRuedas"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4596
+anchor_top = 0.5885
+anchor_right = 0.4788
+anchor_bottom = 0.6665
+
+[node name="BotonAbajo0" type="Button" parent="ContenedorCandado/AreaCandado/CapaRuedas"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4565
+anchor_top = 0.669
+anchor_right = 0.482
+anchor_bottom = 0.715
+text = "▼"
+
+[node name="BotonArriba1" type="Button" parent="ContenedorCandado/AreaCandado/CapaRuedas"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.487
+anchor_top = 0.54
+anchor_right = 0.5125
+anchor_bottom = 0.586
+text = "▲"
+
+[node name="VentanaRueda1" type="Control" parent="ContenedorCandado/AreaCandado/CapaRuedas"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4902
+anchor_top = 0.5885
+anchor_right = 0.5094
+anchor_bottom = 0.6665
+
+[node name="BotonAbajo1" type="Button" parent="ContenedorCandado/AreaCandado/CapaRuedas"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.487
+anchor_top = 0.669
+anchor_right = 0.5125
+anchor_bottom = 0.715
+text = "▼"
+
+[node name="BotonArriba2" type="Button" parent="ContenedorCandado/AreaCandado/CapaRuedas"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5172
+anchor_top = 0.54
+anchor_right = 0.5428
+anchor_bottom = 0.586
+text = "▲"
+
+[node name="VentanaRueda2" type="Control" parent="ContenedorCandado/AreaCandado/CapaRuedas"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5204
+anchor_top = 0.5885
+anchor_right = 0.5396
+anchor_bottom = 0.6665
+
+[node name="BotonAbajo2" type="Button" parent="ContenedorCandado/AreaCandado/CapaRuedas"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5172
+anchor_top = 0.669
+anchor_right = 0.5428
+anchor_bottom = 0.715
+text = "▼"
+
+[node name="BotonArriba3" type="Button" parent="ContenedorCandado/AreaCandado/CapaRuedas"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5482
+anchor_top = 0.54
+anchor_right = 0.5738
+anchor_bottom = 0.586
+text = "▲"
+
+[node name="VentanaRueda3" type="Control" parent="ContenedorCandado/AreaCandado/CapaRuedas"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5514
+anchor_top = 0.5885
+anchor_right = 0.5706
+anchor_bottom = 0.6665
+
+[node name="BotonAbajo3" type="Button" parent="ContenedorCandado/AreaCandado/CapaRuedas"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5482
+anchor_top = 0.669
+anchor_right = 0.5738
+anchor_bottom = 0.715
+text = "▼"
+
+[node name="LabelControles" type="Label" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -44.0
+offset_right = 320.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+text = "[← / →] Cambiar rueda    [↑ / ↓ / Rueda] Girar dígito    [Esc / B] Salir"
+horizontal_alignment = 1
+
+[node name="SonidoGiro" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_giro")
+volume_db = -4.0
+bus = &"SFX"
+
+[node name="SonidoDesbloqueo" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_desbloqueo")
+volume_db = -2.0
+bus = &"SFX"

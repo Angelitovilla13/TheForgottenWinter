@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://cyqe5ma5q4i1n"]
+
+[ext_resource type="Script" uid="uid://ctunc2f7sdiol" path="res://escenas/inventario_ui.gd" id="1_0h241"]
+[ext_resource type="Texture2D" uid="uid://ccdgnu6o35app" path="res://assets/objetos/notapistas.webp" id="2_nota_pistas"]
+
+[node name="InventarioUI" type="CanvasLayer" unique_id=1534064875]
+layer = 50
+script = ExtResource("1_0h241")
+
+[node name="ContenedorMenu" type="Control" parent="." unique_id=498909779]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="FondoAtenuado" type="ColorRect" parent="ContenedorMenu" unique_id=101762228]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.04, 0.03, 0.65)
+
+[node name="Centro" type="CenterContainer" parent="ContenedorMenu" unique_id=1185846399]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="PanelPrincipal" type="PanelContainer" parent="ContenedorMenu/Centro" unique_id=653488085]
+custom_minimum_size = Vector2(640, 380)
+layout_mode = 2
+
+[node name="Contenido" type="VBoxContainer" parent="ContenedorMenu/Centro/PanelPrincipal" unique_id=2103268706]
+layout_mode = 2
+
+[node name="SubtituloPensamiento" type="Label" parent="ContenedorMenu/Centro/PanelPrincipal/Contenido" unique_id=703521663]
+layout_mode = 2
+text = "Pensamiento"
+
+[node name="LabelPensamiento" type="Label" parent="ContenedorMenu/Centro/PanelPrincipal/Contenido" unique_id=502281994]
+layout_mode = 2
+text = "\"...\""
+autowrap_mode = 3
+
+[node name="SeparadorSuperior" type="HSeparator" parent="ContenedorMenu/Centro/PanelPrincipal/Contenido" unique_id=251413825]
+layout_mode = 2
+
+[node name="CuadriculaSlots" type="GridContainer" parent="ContenedorMenu/Centro/PanelPrincipal/Contenido" unique_id=1862904304]
+layout_mode = 2
+columns = 6
+
+[node name="SeparadorInferior" type="HSeparator" parent="ContenedorMenu/Centro/PanelPrincipal/Contenido" unique_id=96803351]
+layout_mode = 2
+
+[node name="DetalleObjeto" type="VBoxContainer" parent="ContenedorMenu/Centro/PanelPrincipal/Contenido" unique_id=2063780380]
+layout_mode = 2
+
+[node name="LabelNombre" type="Label" parent="ContenedorMenu/Centro/PanelPrincipal/Contenido/DetalleObjeto" unique_id=1543833130]
+layout_mode = 2
+
+[node name="LabelDescripcion" type="Label" parent="ContenedorMenu/Centro/PanelPrincipal/Contenido/DetalleObjeto" unique_id=34775847]
+layout_mode = 2
+text = "No llevas nada contigo."
+autowrap_mode = 3
+
+[node name="BotonLeer" type="Button" parent="ContenedorMenu/Centro/PanelPrincipal/Contenido/DetalleObjeto" unique_id=1920384710]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "Leer"
+
+[node name="LabelControles" type="Label" parent="ContenedorMenu/Centro/PanelPrincipal/Contenido" unique_id=1628550148]
+layout_mode = 2
+text = "[Tab / I] Cerrar"
+horizontal_alignment = 2
+
+[node name="VisorNota" type="Control" parent="." unique_id=1920384711]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FondoVisorNota" type="ColorRect" parent="VisorNota" unique_id=1920384712]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.96)
+
+[node name="ImagenVisorNota" type="TextureRect" parent="VisorNota" unique_id=1920384713]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_nota_pistas")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelCerrarVisor" type="Label" parent="VisorNota" unique_id=1920384714]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -42.0
+offset_right = -20.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+text = "[E / A / B / Clic] Volver al inventario"
+horizontal_alignment = 2
+
+[node name="ToastNotificacion" type="PanelContainer" parent="." unique_id=1553036572]
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -280.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 72.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="FilaToast" type="HBoxContainer" parent="ToastNotificacion" unique_id=33669073]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="IconoToast" type="TextureRect" parent="ToastNotificacion/FilaToast" unique_id=370411026]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextoToast" type="Label" parent="ToastNotificacion/FilaToast" unique_id=1285790802]
+layout_mode = 2
+text = "Objeto obtenido:"

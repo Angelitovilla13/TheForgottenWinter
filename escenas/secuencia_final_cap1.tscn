@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/secuencia_final_cap1.gd" id="1_script"]
+[ext_resource type="AudioStream" uid="uid://bk2og1hn7kvmf" path="res://assets/sonidos/opendoor.mp3" id="2_opendoor"]
+[ext_resource type="AudioStream" uid="uid://bwq1l3dfrxewn" path="res://assets/sonidos/respiracionprota.mp3" id="3_respiracion"]
+
+[node name="SecuenciaFinalCap1" type="CanvasLayer"]
+layer = 120
+visible = false
+script = ExtResource("1_script")
+
+[node name="FondoBlanco" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 1)
+
+[node name="ContenedorFrase" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 54.0
+offset_top = -126.0
+offset_right = 674.0
+offset_bottom = -48.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="LabelFrase" type="Label" parent="ContenedorFrase"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 2
+autowrap_mode = 3
+
+[node name="FondoNegro" type="ColorRect" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ContenedorFin" type="CenterContainer" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CajaFin" type="VBoxContainer" parent="ContenedorFin"]
+layout_mode = 2
+theme_override_constants/separation = 34
+alignment = 1
+
+[node name="LabelTituloFin" type="Label" parent="ContenedorFin/CajaFin"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+text = "Fin Capítulo 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BotonVolverMenu" type="Button" parent="ContenedorFin/CajaFin"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+text = "Presiona Enter / A o haz clic para volver al menú"
+
+[node name="SonidoAbrirPuerta" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_opendoor")
+volume_db = -2.0
+bus = &"SFX"
+
+[node name="SonidoRespiracion" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_respiracion")
+volume_db = -21.0
+bus = &"SFX"

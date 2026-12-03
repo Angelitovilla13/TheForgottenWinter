@@ -1,0 +1,335 @@
+[gd_scene format=3 uid="uid://b23cxv18mko7q"]
+
+[ext_resource type="Script" uid="uid://cybrydg02sgd5" path="res://scripts/cocina.gd" id="1_cocina"]
+[ext_resource type="Texture2D" uid="uid://ojmro81pnmpp" path="res://assets/Backgrounds/cocinanuevonoche.webp" id="2_ititp"]
+[ext_resource type="PackedScene" uid="uid://d1x4m5r3nx4dr" path="res://escenas/Jugador.tscn" id="3_jugador"]
+[ext_resource type="Script" uid="uid://dplpaxlx1musf" path="res://scripts/puerta_sala.gd" id="4_puerta_sala"]
+[ext_resource type="Texture2D" uid="uid://uovolvpyfesv" path="res://assets/luz_radial.tres" id="5_luz"]
+[ext_resource type="Script" uid="uid://ds1vwrwyopyhq" path="res://scripts/puerta_cocina_a_pasillo.gd" id="6_puerta_pasillo"]
+[ext_resource type="Texture2D" uid="uid://cb2b37km4psg2" path="res://assets/objetos/llavedoblepunta.png" id="7_palanca"]
+[ext_resource type="AudioStream" uid="uid://m76l4ko5xw0u" path="res://assets/sonidos/sonidomisterioso.mp3" id="8_ruido_arriba"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_nieve_unshaded"]
+light_mode = 1
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nieve_cocina"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(68, 104, 1)
+gravity = Vector3(0, 35, 0)
+scale_min = 1.2
+scale_max = 2.5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_puerta_izq"]
+size = Vector2(40, 130)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_puerta_der"]
+size = Vector2(40, 170)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_limite_inferior"]
+size = Vector2(1152, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_limite_lateral"]
+size = Vector2(20, 220)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(44, 410.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ititp"]
+size = Vector2(100, 65)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t7xg0"]
+size = Vector2(75, 65)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2px0c"]
+size = Vector2(75, 65)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_641p8"]
+size = Vector2(100, 65)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aubql"]
+size = Vector2(75, 65)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gabinete"]
+size = Vector2(85, 65)
+
+[node name="Cocina" type="Node2D" unique_id=896097182]
+y_sort_enabled = true
+script = ExtResource("1_cocina")
+
+[node name="Fondo" type="Sprite2D" parent="." unique_id=1142037847]
+z_index = -1
+position = Vector2(577, 325.25)
+scale = Vector2(1.125, 1.1304728)
+texture = ExtResource("2_ititp")
+
+[node name="MascaraNieve" type="Polygon2D" parent="." unique_id=1982736501]
+visible = false
+clip_children = 1
+position = Vector2(292, 185)
+polygon = PackedVector2Array(-56, -103, 62, -83, 67, 103, -68, 103)
+
+[node name="Nieve" type="GPUParticles2D" parent="MascaraNieve" unique_id=1982736502]
+modulate = Color(0.95, 0.98, 1, 0.95)
+material = SubResource("CanvasItemMaterial_nieve_unshaded")
+emitting = false
+amount = 110
+preprocess = 2.0
+visibility_rect = Rect2(-200, -200, 400, 400)
+process_material = SubResource("ParticleProcessMaterial_nieve_cocina")
+
+[node name="Limites" type="StaticBody2D" parent="." unique_id=1825349388]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Limites" unique_id=1006316109]
+visible = false
+polygon = PackedVector2Array(0, 480, 175, 480, 185, 465, 980, 465, 990, 470, 1152, 470, 1152, 0, 0, 0)
+
+[node name="LimiteInferior" type="CollisionShape2D" parent="Limites" unique_id=1982737160]
+visible = false
+position = Vector2(576, 650)
+shape = SubResource("RectangleShape2D_limite_inferior")
+
+[node name="LimiteIzquierdo" type="CollisionShape2D" parent="Limites" unique_id=1982737161]
+visible = false
+position = Vector2(-10, 550)
+shape = SubResource("RectangleShape2D_limite_lateral")
+
+[node name="LimiteDerecho" type="CollisionShape2D" parent="Limites" unique_id=1982737162]
+visible = false
+position = Vector2(1162, 550)
+shape = SubResource("RectangleShape2D_limite_lateral")
+
+[node name="ColisionComedorCocina" type="StaticBody2D" parent="." unique_id=1982737150]
+collision_layer = 1
+collision_mask = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ColisionComedorCocina" unique_id=1982737151]
+visible = false
+polygon = PackedVector2Array(165, 542, 655, 542, 694, 575, 694, 604, 645, 646, 154, 646)
+
+[node name="SpawnDesdeSala" type="Marker2D" parent="." unique_id=1982737163]
+position = Vector2(108, 366)
+
+[node name="SpawnDesdePasillo" type="Marker2D" parent="." unique_id=1982737164]
+position = Vector2(960, 390)
+
+[node name="Jugador" parent="." unique_id=1501002484 instance=ExtResource("3_jugador")]
+y_sort_enabled = true
+position = Vector2(108, 366)
+scale = Vector2(0.640845, 0.640845)
+
+[node name="ParcheComedorMesa" type="Polygon2D" parent="." unique_id=1982737101]
+position = Vector2(465.0, 420.0)
+texture = ExtResource("2_ititp")
+polygon = PackedVector2Array(-237.0, -36.0, -211.0, -50.0, -170.0, -51.0, -144.0, -43.0, -144.0, -15.0, -109.0, -19.0, -109.0, -34.0, -83.0, -34.0, -90.0, -65.0, -70.0, -96.0, -33.0, -101.0, 1.0, -84.0, 1.0, -54.0, -9.0, -49.0, 3.0, -65.0, 13.0, -49.0, 23.0, -45.0, 40.0, -37.0, 103.0, -41.0, 107.0, -62.0, 159.0, -63.0, 189.0, -52.0, 187.0, -22.0, 246.0, -15.0, 246.0, -1.0, 230.0, 5.0, 227.0, 181.0, 206.0, 181.0, 203.0, 16.0, 171.0, 24.0, 72.0, 46.0, 72.0, 120.0, -25.0, 140.0, -26.0, 60.0, -65.0, 56.0, -67.0, 228.0, -99.0, 228.0, -100.0, 50.0, -225.0, 20.0, -231.0, -2.0)
+uv = PackedVector2Array(201.78, 337.97, 224.89, 325.59, 261.33, 324.70, 284.44, 331.78, 284.44, 356.55, 315.56, 353.01, 315.56, 339.74, 338.67, 339.74, 332.44, 312.32, 350.22, 284.89, 383.11, 280.47, 413.33, 295.51, 413.33, 322.05, 404.44, 326.47, 415.11, 312.32, 424.00, 326.47, 432.89, 330.01, 448.00, 337.08, 504.00, 333.55, 507.56, 314.97, 553.78, 314.09, 580.44, 323.82, 578.67, 350.35, 631.11, 356.55, 631.11, 368.93, 616.89, 374.24, 614.22, 529.92, 595.56, 529.92, 592.89, 383.97, 564.44, 391.04, 476.44, 410.51, 476.44, 475.96, 390.22, 493.66, 389.33, 422.89, 354.67, 419.35, 352.89, 571.50, 324.44, 571.50, 323.56, 414.04, 212.44, 387.51, 207.11, 368.05)
+
+[node name="ParcheComedorSillaIzq" type="Polygon2D" parent="." unique_id=1982737102]
+position = Vector2(252.0, 448.0)
+texture = ExtResource("2_ititp")
+polygon = PackedVector2Array(-120.0, -34.0, -106.0, -43.0, -78.0, -34.0, -34.0, -36.0, 2.0, -24.0, 26.0, -10.0, 30.0, 18.0, 23.0, 54.0, 100.0, 87.0, 120.0, 110.0, 114.0, 200.0, 92.0, 200.0, 92.0, 130.0, 34.0, 150.0, 34.0, 200.0, 4.0, 200.0, 4.0, 156.0, -76.0, 138.0, -92.0, 200.0, -114.0, 200.0, -98.0, 117.0, -100.0, 28.0)
+uv = PackedVector2Array(116.44, 364.51, 128.89, 356.55, 153.78, 364.51, 192.89, 362.74, 224.89, 373.35, 246.22, 385.74, 249.78, 410.51, 243.56, 442.35, 312.00, 471.54, 329.78, 491.89, 324.44, 571.50, 304.89, 571.50, 304.89, 509.58, 253.33, 527.27, 253.33, 571.50, 226.67, 571.50, 226.67, 532.58, 155.56, 516.66, 141.33, 571.50, 121.78, 571.50, 136.00, 498.08, 134.22, 419.35)
+
+[node name="ParcheComedorSillaDer" type="Polygon2D" parent="." unique_id=1982737103]
+position = Vector2(552.0, 448.0)
+texture = ExtResource("2_ititp")
+polygon = PackedVector2Array(-7.0, -46.0, 43.0, -55.0, 90.0, -56.0, 102.0, -44.0, 82.0, 58.0, 98.0, 140.0, 84.0, 200.0, 66.0, 200.0, 68.0, 144.0, 44.0, 118.0, 24.0, 200.0, 0.0, 200.0, 14.0, 116.0, -56.0, 112.0, -82.0, 200.0, -104.0, 200.0, -76.0, 108.0, -78.0, 78.0, -20.0, 66.0, -10.0, -8.0)
+uv = PackedVector2Array(483.56, 353.89, 528.00, 345.93, 569.78, 345.05, 580.44, 355.66, 562.67, 445.89, 576.89, 518.42, 564.44, 571.50, 548.44, 571.50, 550.22, 521.96, 528.89, 498.96, 511.11, 571.50, 489.78, 571.50, 502.22, 497.19, 440.00, 493.66, 416.89, 571.50, 397.33, 571.50, 422.22, 490.12, 420.44, 463.58, 472.00, 452.97, 480.89, 387.51)
+
+[node name="PuertaSala" type="Area2D" parent="." unique_id=1559424865]
+position = Vector2(25, 560)
+script = ExtResource("4_puerta_sala")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PuertaSala" unique_id=1812082475]
+shape = SubResource("RectangleShape2D_puerta_izq")
+
+[node name="PuertaPasillo" type="Area2D" parent="." unique_id=368905818]
+position = Vector2(1135, 540)
+script = ExtResource("6_puerta_pasillo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PuertaPasillo" unique_id=200888166]
+shape = SubResource("RectangleShape2D_puerta_der")
+
+[node name="ModulacionNoche" type="CanvasModulate" parent="." unique_id=739066256]
+color = Color(0.48, 0.48, 0.62, 1)
+
+[node name="LuzLamparaTecho" type="PointLight2D" parent="." unique_id=1738023401]
+position = Vector2(554, 88)
+color = Color(1, 0.85, 0.55, 1)
+energy = 1.3
+texture = ExtResource("5_luz")
+texture_scale = 7.05
+metadata/_edit_lock_ = true
+
+[node name="LuzVela" type="PointLight2D" parent="." unique_id=1115033594]
+position = Vector2(467.8, 371.7)
+scale = Vector2(1.03385, 1.27474)
+color = Color(1, 0.75, 0.4, 1)
+energy = 1.1
+texture = ExtResource("5_luz")
+texture_scale = 1.8
+
+[node name="LuzVentana" type="PointLight2D" parent="." unique_id=2059337230]
+position = Vector2(321, 217)
+scale = Vector2(0.95061, 0.87305)
+color = Color(0.85, 0.91, 1, 1)
+energy = 1.2
+texture = ExtResource("5_luz")
+texture_scale = 3.5
+metadata/_edit_lock_ = true
+
+[node name="TriggerPensamiento" type="Area2D" parent="." unique_id=1035580342]
+position = Vector2(638, 465)
+priority = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerPensamiento" unique_id=902370672]
+position = Vector2(-107, 111)
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[node name="InspeccionCocina" type="CanvasLayer" parent="." unique_id=1495174475]
+layer = 10
+visible = false
+
+[node name="FondoOscuro" type="ColorRect" parent="InspeccionCocina" unique_id=1103542409]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75)
+
+[node name="ImagenInspeccion" type="TextureRect" parent="InspeccionCocina" unique_id=1267807239]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ContenedorPalanca" type="AspectRatioContainer" parent="InspeccionCocina" unique_id=1385746291]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+ratio = 1.7777778
+
+[node name="AreaRelativaGabinete" type="Control" parent="InspeccionCocina/ContenedorPalanca" unique_id=1385746292]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BotonPalanca" type="TextureButton" parent="InspeccionCocina/ContenedorPalanca/AreaRelativaGabinete" unique_id=1385746293]
+visible = false
+modulate = Color(0.86, 0.74, 0.62, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.43
+anchor_top = 0.64
+anchor_right = 0.57
+anchor_bottom = 0.79
+rotation = 0.15
+pivot_offset_ratio = Vector2(0.5, 0.5)
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("7_palanca")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="AreaNotaRefri" type="Area2D" parent="." unique_id=192930841]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaNotaRefri" unique_id=1274505281]
+position = Vector2(115, 505)
+shape = SubResource("RectangleShape2D_ititp")
+
+[node name="Line2D" type="Line2D" parent="AreaNotaRefri" unique_id=1550173624]
+visible = false
+points = PackedVector2Array(111, 269, 134, 269, 134, 305, 111, 305)
+closed = true
+width = 1.0
+default_color = Color(0.95, 0.95, 1, 0.9)
+
+[node name="AreaCajonIzquierdo" type="Area2D" parent="." unique_id=309973478]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaCajonIzquierdo" unique_id=726645826]
+position = Vector2(210, 490)
+shape = SubResource("RectangleShape2D_t7xg0")
+
+[node name="Line2D" type="Line2D" parent="AreaCajonIzquierdo" unique_id=765946040]
+visible = false
+z_index = 1
+position = Vector2(-7.111079, -73)
+scale = Vector2(1.2577678, 1.1875005)
+points = PackedVector2Array(157.50002, 359.57883, 222.70493, 357.0525, 222.9884, 369.21384, 222.97908, 380.63144, 158, 385)
+closed = true
+width = 1.0
+default_color = Color(0.95, 0.95, 1, 0.9)
+
+[node name="AreaCajonDerecho" type="Area2D" parent="." unique_id=1710087095]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaCajonDerecho" unique_id=626496770]
+position = Vector2(728, 490)
+shape = SubResource("RectangleShape2D_2px0c")
+
+[node name="Line2D" type="Line2D" parent="AreaCajonDerecho" unique_id=844591123]
+visible = false
+z_index = 1
+position = Vector2(0, 29.687302)
+scale = Vector2(1, 0.87500054)
+points = PackedVector2Array(697, 355.78574, 760, 359.21432, 760, 385, 697, 380.9286)
+closed = true
+width = 1.0
+default_color = Color(0.95, 0.95, 1, 0.9)
+
+[node name="AreaEstufa" type="Area2D" parent="." unique_id=554773255]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaEstufa" unique_id=1273240225]
+position = Vector2(836, 490)
+shape = SubResource("RectangleShape2D_641p8")
+
+[node name="Line2D" type="Line2D" parent="AreaEstufa" unique_id=49971701]
+position = Vector2(-14.380981, -139.20001)
+scale = Vector2(1.0158731, 1.3)
+points = PackedVector2Array(782, 386, 898.12494, 390.9231, 898.12494, 458.61542, 782, 452)
+closed = true
+width = 1.0
+default_color = Color(0.95, 0.95, 1, 0.9)
+
+[node name="AreaJarron" type="Area2D" parent="." unique_id=885142771]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaJarron" unique_id=427522413]
+position = Vector2(1006, 494)
+shape = SubResource("RectangleShape2D_aubql")
+
+[node name="Line2D" type="Line2D" parent="AreaJarron" unique_id=602702281]
+visible = false
+position = Vector2(596.33795, -57.349716)
+scale = Vector2(0.9765584, 1.1533448)
+points = PackedVector2Array(497, 296, 505.0001, 295.89795, 513, 296, 517, 309, 515, 323, 495, 323, 493, 309)
+closed = true
+width = 0.8
+default_color = Color(0.95, 0.95, 1, 0.9)
+
+[node name="AreaGabinetePalanca" type="Area2D" parent="." unique_id=1385746294]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaGabinetePalanca" unique_id=1385746295]
+position = Vector2(732, 520)
+shape = SubResource("RectangleShape2D_gabinete")
+
+[node name="Line2D" type="Line2D" parent="AreaGabinetePalanca" unique_id=1385746296]
+visible = false
+z_index = 1
+points = PackedVector2Array(697, 375, 760, 380, 760, 444, 697, 437)
+closed = true
+width = 1.0
+default_color = Color(0.95, 0.95, 1, 0.9)
+
+[node name="SonidoRuidoArriba" type="AudioStreamPlayer" parent="." unique_id=1982736452]
+stream = ExtResource("8_ruido_arriba")
+volume_db = -14.0
+bus = &"SFX"
+
+[connection signal="body_entered" from="PuertaSala" to="PuertaSala" method="_on_body_entered"]
+[connection signal="body_entered" from="PuertaPasillo" to="PuertaPasillo" method="_on_body_entered"]
+[connection signal="body_entered" from="TriggerPensamiento" to="." method="_on_trigger_pensamiento_body_entered"]

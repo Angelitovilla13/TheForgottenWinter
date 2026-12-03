@@ -1,0 +1,151 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menu_ajustes.gd" id="1_script"]
+
+[node name="MenuAjustes" type="CanvasLayer"]
+process_mode = 3
+layer = 150
+visible = false
+script = ExtResource("1_script")
+
+[node name="FondoOscuro" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 0.72)
+
+[node name="Centro" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelPrincipal" type="PanelContainer" parent="Centro"]
+custom_minimum_size = Vector2(640, 430)
+layout_mode = 2
+
+[node name="Contenido" type="VBoxContainer" parent="Centro/PanelPrincipal"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Titulo" type="Label" parent="Centro/PanelPrincipal/Contenido"]
+layout_mode = 2
+text = "AJUSTES"
+horizontal_alignment = 1
+
+[node name="SeparadorSuperior" type="HSeparator" parent="Centro/PanelPrincipal/Contenido"]
+layout_mode = 2
+
+[node name="Controles" type="VBoxContainer" parent="Centro/PanelPrincipal/Contenido"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="FilaMusica" type="HBoxContainer" parent="Centro/PanelPrincipal/Contenido/Controles"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="LabelMusica" type="Label" parent="Centro/PanelPrincipal/Contenido/Controles/FilaMusica"]
+custom_minimum_size = Vector2(205, 0)
+layout_mode = 2
+text = "Volumen Música"
+
+[node name="SliderMusica" type="HSlider" parent="Centro/PanelPrincipal/Contenido/Controles/FilaMusica"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="ValorMusica" type="Label" parent="Centro/PanelPrincipal/Contenido/Controles/FilaMusica"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "80%"
+horizontal_alignment = 2
+
+[node name="FilaSFX" type="HBoxContainer" parent="Centro/PanelPrincipal/Contenido/Controles"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="LabelSFX" type="Label" parent="Centro/PanelPrincipal/Contenido/Controles/FilaSFX"]
+custom_minimum_size = Vector2(205, 0)
+layout_mode = 2
+text = "Volumen SFX"
+
+[node name="SliderSFX" type="HSlider" parent="Centro/PanelPrincipal/Contenido/Controles/FilaSFX"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="ValorSFX" type="Label" parent="Centro/PanelPrincipal/Contenido/Controles/FilaSFX"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "80%"
+horizontal_alignment = 2
+
+[node name="FilaBrillo" type="HBoxContainer" parent="Centro/PanelPrincipal/Contenido/Controles"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="LabelBrillo" type="Label" parent="Centro/PanelPrincipal/Contenido/Controles/FilaBrillo"]
+custom_minimum_size = Vector2(205, 0)
+layout_mode = 2
+text = "Brillo"
+
+[node name="SliderBrillo" type="HSlider" parent="Centro/PanelPrincipal/Contenido/Controles/FilaBrillo"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+min_value = 0.6
+max_value = 1.4
+step = 0.05
+value = 1.0
+
+[node name="ValorBrillo" type="Label" parent="Centro/PanelPrincipal/Contenido/Controles/FilaBrillo"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="FilaPantalla" type="HBoxContainer" parent="Centro/PanelPrincipal/Contenido/Controles"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="LabelPantalla" type="Label" parent="Centro/PanelPrincipal/Contenido/Controles/FilaPantalla"]
+custom_minimum_size = Vector2(205, 0)
+layout_mode = 2
+text = "Pantalla Completa"
+
+[node name="CheckPantallaCompleta" type="CheckButton" parent="Centro/PanelPrincipal/Contenido/Controles/FilaPantalla"]
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_default_cursor_shape = 2
+
+[node name="Espaciador" type="Control" parent="Centro/PanelPrincipal/Contenido"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+
+[node name="BtnVolver" type="Button" parent="Centro/PanelPrincipal/Contenido"]
+custom_minimum_size = Vector2(210, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+text = "VOLVER"
+
+[node name="SeparadorInferior" type="HSeparator" parent="Centro/PanelPrincipal/Contenido"]
+layout_mode = 2
+
+[node name="GuiaControles" type="Label" parent="Centro/PanelPrincipal/Contenido"]
+layout_mode = 2
+text = "Mover: WASD / Stick | Interactuar: E / A | Inventario: Tab / Y | Pausa: Esc / Start"
+horizontal_alignment = 1
+autowrap_mode = 3

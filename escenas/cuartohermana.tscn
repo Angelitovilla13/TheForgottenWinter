@@ -1,0 +1,341 @@
+[gd_scene format=3 uid="uid://cmgclak02p0by"]
+
+[ext_resource type="Texture2D" uid="uid://6kv1hgk3wgfk" path="res://assets/Backgrounds/cuartohermana.jpeg" id="1_x01pj"]
+[ext_resource type="Script" uid="uid://b3370gclfu86m" path="res://scripts/cuarto_hermana.gd" id="2_script"]
+[ext_resource type="PackedScene" uid="uid://d1x4m5r3nx4dr" path="res://escenas/Jugador.tscn" id="3_jugador"]
+[ext_resource type="Texture2D" uid="uid://uovolvpyfesv" path="res://assets/luz_radial.tres" id="4_luz"]
+[ext_resource type="AudioStream" uid="uid://bvpbn34mwrhcc" path="res://assets/sonidos/psicologicalnoise.mp3" id="5_vertigo"]
+[ext_resource type="AudioStream" uid="uid://ck8qrnxoicaej" path="res://assets/sonidos/hearring.mp3" id="6_pitido"]
+[ext_resource type="AudioStream" uid="uid://d1ga48ttuwb1g" path="res://assets/sonidos/cajoncerrado.mp3" id="7_cajon"]
+[ext_resource type="AudioStream" uid="uid://ddbek555if4th" path="res://assets/sonidos/cajonforzado.mp3" id="8_cajon_forzado"]
+[ext_resource type="AudioStream" uid="uid://dnigwttccpqhj" path="res://assets/sonidos/deslizcajon.mp3" id="9_desliz_cajon"]
+[ext_resource type="Texture2D" uid="uid://0pmysi4pj3cb" path="res://assets/objetos/notacajoncuartohermana.png" id="10_nota_cajon"]
+[ext_resource type="Texture2D" uid="uid://ccdgnu6o35app" path="res://assets/objetos/notapistas.webp" id="11_nota_pistas"]
+[ext_resource type="PackedScene" path="res://escenas/escena_candado.tscn" id="12_candado"]
+[ext_resource type="PackedScene" path="res://escenas/vista_baul_abierto.tscn" id="13_baul_abierto"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_nieve_unshaded"]
+light_mode = 1
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nieve_hermana"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(82, 108, 1)
+gravity = Vector3(0, 35, 0)
+scale_min = 1.2
+scale_max = 2.5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_piso"]
+size = Vector2(1152, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_salida"]
+size = Vector2(75, 60)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mesita"]
+size = Vector2(95, 70)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_conejo"]
+size = Vector2(140, 65)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_espejo"]
+size = Vector2(105, 70)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_escritorio"]
+size = Vector2(95, 55)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_baul"]
+size = Vector2(130, 75)
+
+[node name="Cuartohermana" type="Node2D" unique_id=1330089869]
+y_sort_enabled = true
+script = ExtResource("2_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1255259568]
+z_index = -1
+position = Vector2(579.5, 326.25003)
+scale = Vector2(1.1220703, 1.1304729)
+texture = ExtResource("1_x01pj")
+
+[node name="MascaraNieve" type="Polygon2D" parent="." unique_id=1120394901]
+visible = false
+clip_children = 1
+position = Vector2(438, 218)
+polygon = PackedVector2Array(-80, -108, 80, -90, 80, 108, -80, 108)
+
+[node name="Nieve" type="GPUParticles2D" parent="MascaraNieve" unique_id=1120394902]
+modulate = Color(0.95, 0.98, 1, 0.95)
+material = SubResource("CanvasItemMaterial_nieve_unshaded")
+emitting = false
+amount = 110
+visibility_rect = Rect2(-200, -200, 400, 400)
+process_material = SubResource("ParticleProcessMaterial_nieve_hermana")
+
+[node name="Limites" type="StaticBody2D" parent="." unique_id=1811675049]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Limites" unique_id=1261162201]
+visible = false
+polygon = PackedVector2Array(10, 648, 127, 648, 127, 615, 525, 585, 469, 526, 345, 465, 641, 450, 720, 478, 755, 520, 865, 522, 970, 558, 1058, 575, 1054, 648, 1148, 648, 1148, 10, 10, 10)
+
+[node name="LimiteInferior" type="CollisionShape2D" parent="Limites" unique_id=1837219105]
+visible = false
+position = Vector2(576, 658)
+shape = SubResource("RectangleShape2D_piso")
+
+[node name="Jugador" parent="." unique_id=1957249613 instance=ExtResource("3_jugador")]
+y_sort_enabled = true
+position = Vector2(885, 405)
+scale = Vector2(0.6, 0.6)
+Y_FONDO = 270.0
+
+[node name="ParcheCama" type="Polygon2D" parent="." unique_id=1982737301]
+position = Vector2(325, 412)
+texture = ExtResource("1_x01pj")
+polygon = PackedVector2Array(-257, 26, -200, 22, -140, 12, -80, 12, -15, 16, 50, 12, 107, 22, 159, 46, 181, 74, 193, 110, 203, 154, 200, 182, 180, 210, 165, 210, 163, 196, 95, 204, -25, 212, -140, 214, -200, 216, -257, 220)
+uv = PackedVector2Array(56.15, 384.35, 106.95, 380.81, 160.42, 371.97, 213.89, 371.97, 271.82, 375.51, 329.75, 371.97, 380.55, 380.81, 426.89, 402.04, 446.5, 426.81, 457.19, 458.66, 466.1, 497.58, 463.43, 522.35, 445.6, 547.12, 432.24, 547.12, 430.45, 534.73, 369.85, 541.81, 262.91, 548.89, 160.42, 550.65, 106.95, 552.42, 56.15, 555.96)
+
+[node name="AreaSalidaPasillo" type="Area2D" parent="." unique_id=1746499170]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaSalidaPasillo" unique_id=1246589621]
+position = Vector2(1015, 622)
+shape = SubResource("RectangleShape2D_salida")
+
+[node name="ModulacionNoche" type="CanvasModulate" parent="." unique_id=1549944248]
+color = Color(0.48, 0.48, 0.62, 1)
+
+[node name="LuzLamparaCama" type="PointLight2D" parent="." unique_id=1672580028]
+position = Vector2(270, 308)
+color = Color(1, 0.82, 0.48, 1)
+energy = 0.92
+texture = ExtResource("4_luz")
+texture_scale = 3.2
+
+[node name="LuzLamparaEscritorio" type="PointLight2D" parent="." unique_id=1744019645]
+position = Vector2(780, 314)
+color = Color(1, 0.85, 0.55, 1)
+energy = 1.39
+texture = ExtResource("4_luz")
+texture_scale = 3.0
+
+[node name="LuzLuna" type="PointLight2D" parent="." unique_id=1792099642]
+position = Vector2(467, 154)
+color = Color(0.75, 0.85, 1, 1)
+energy = 2.17
+texture = ExtResource("4_luz")
+texture_scale = 3.2
+
+[node name="LuzLamparaCama2" type="PointLight2D" parent="." unique_id=1263987452]
+position = Vector2(571.00006, 80)
+scale = Vector2(1.4399414, 1.1640625)
+color = Color(1, 0.9615, 0.89, 1)
+energy = 1.25
+texture = ExtResource("4_luz")
+texture_scale = 6.31
+
+[node name="InspeccionCuartoHermana" type="CanvasLayer" parent="." unique_id=1120394851]
+layer = 10
+visible = false
+
+[node name="FondoOscuro" type="ColorRect" parent="InspeccionCuartoHermana" unique_id=1120394852]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75)
+
+[node name="ImagenInspeccion" type="TextureRect" parent="InspeccionCuartoHermana" unique_id=1120394853]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ContenedorBrilloConejo" type="AspectRatioContainer" parent="InspeccionCuartoHermana" unique_id=1120394854]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+ratio = 1.7777778
+
+[node name="AreaRelativaConejo" type="Control" parent="InspeccionCuartoHermana/ContenedorBrilloConejo" unique_id=1120394855]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="LuzLamparaConejo" type="TextureRect" parent="InspeccionCuartoHermana/ContenedorBrilloConejo/AreaRelativaConejo" unique_id=1120394856]
+modulate = Color(1, 0.78, 0.42, 0.55)
+material = SubResource("CanvasItemMaterial_add")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.73
+anchor_top = 0.25
+anchor_right = 0.97
+anchor_bottom = 0.67
+mouse_filter = 2
+texture = ExtResource("4_luz")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VinetaMareo" type="ColorRect" parent="InspeccionCuartoHermana" unique_id=1120394857]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ContenedorNotaCajon" type="AspectRatioContainer" parent="InspeccionCuartoHermana" unique_id=1120394880]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+ratio = 1.7777778
+
+[node name="AreaRelativaCajon" type="Control" parent="InspeccionCuartoHermana/ContenedorNotaCajon" unique_id=1120394881]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BotonNotaCajon" type="TextureButton" parent="InspeccionCuartoHermana/ContenedorNotaCajon/AreaRelativaCajon" unique_id=1120394882]
+visible = false
+modulate = Color(0.92, 0.8, 0.66, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.42
+anchor_top = 0.51
+anchor_right = 0.62
+anchor_bottom = 0.73
+rotation = -0.08
+pivot_offset_ratio = Vector2(0.5, 0.5)
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("10_nota_cajon")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="VistaNotaPistas" type="Control" parent="InspeccionCuartoHermana" unique_id=1120394883]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FondoNotaPistas" type="ColorRect" parent="InspeccionCuartoHermana/VistaNotaPistas" unique_id=1120394884]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ImagenNotaPistas" type="TextureRect" parent="InspeccionCuartoHermana/VistaNotaPistas" unique_id=1120394885]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("11_nota_pistas")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SonidoVertigo" type="AudioStreamPlayer" parent="." unique_id=1120394858]
+stream = ExtResource("5_vertigo")
+
+[node name="SonidoPitido" type="AudioStreamPlayer" parent="." unique_id=1120394859]
+stream = ExtResource("6_pitido")
+volume_db = -8.0
+
+[node name="SonidoCajonCerrado" type="AudioStreamPlayer" parent="." unique_id=1120394860]
+stream = ExtResource("7_cajon")
+
+[node name="SonidoCajonForzado" type="AudioStreamPlayer" parent="." unique_id=1120394886]
+stream = ExtResource("8_cajon_forzado")
+
+[node name="SonidoDeslizCajon" type="AudioStreamPlayer" parent="." unique_id=1120394887]
+stream = ExtResource("9_desliz_cajon")
+
+[node name="AreaMesitaNoche" type="Area2D" parent="." unique_id=1120394861]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaMesitaNoche" unique_id=1120394862]
+position = Vector2(390, 495)
+shape = SubResource("RectangleShape2D_mesita")
+
+[node name="Line2D" type="Line2D" parent="AreaMesitaNoche" unique_id=1120394863]
+visible = false
+points = PackedVector2Array(256, 374, 344, 369, 379, 377, 379, 384, 374, 385, 373, 428, 256, 388)
+closed = true
+width = 1.5
+default_color = Color(0.95, 0.95, 1, 0.9)
+
+[node name="AreaCamaConejo" type="Area2D" parent="." unique_id=1120394864]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaCamaConejo" unique_id=1120394865]
+position = Vector2(220, 618)
+shape = SubResource("RectangleShape2D_conejo")
+
+[node name="Line2D" type="Line2D" parent="AreaCamaConejo" unique_id=1120394866]
+z_index = 1
+points = PackedVector2Array(96, 422, 96, 418, 98, 411, 105, 403, 102, 400, 99, 393, 100, 387, 94, 386, 88, 380, 87, 371, 93, 371, 99, 374, 105, 383, 110, 381, 106, 374, 106, 368, 109, 364, 114, 367, 117, 373, 117, 381, 121, 383, 124, 387, 125, 392, 124.08963, 397.91037, 121, 401, 122, 402, 125, 402, 128, 405, 133, 410, 135, 412, 137, 414, 137, 417, 136, 419, 139, 421, 141, 419, 144, 420, 145, 424, 142, 428, 132.14343, 428, 127, 427, 122.95455, 428, 115, 428, 107.91843, 426.50916, 104, 423, 100.06616, 424.85605, 96, 424)
+closed = true
+width = 1.0
+default_color = Color(0.95, 0.95, 1, 0.9)
+
+[node name="AreaEspejo" type="Area2D" parent="." unique_id=1120394867]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaEspejo" unique_id=1120394868]
+position = Vector2(655, 492)
+shape = SubResource("RectangleShape2D_espejo")
+
+[node name="Line2D" type="Line2D" parent="AreaEspejo" unique_id=1120394869]
+position = Vector2(148.1867, 0)
+scale = Vector2(0.79113925, 1)
+points = PackedVector2Array(634.292, 278.99997, 639.34796, 263.99997, 646.932, 250.99998, 659.57196, 240.99998, 673.47595, 236.99998, 689.90796, 238.99998, 698.756, 245.99998, 705.076, 257.99997, 708.868, 272.99997, 697.49194, 452.99997, 621.652, 445.99997)
+closed = true
+width = 1.5
+default_color = Color(0.95, 0.95, 1, 0.9)
+
+[node name="AreaEscritorio" type="Area2D" parent="." unique_id=1120394870]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaEscritorio" unique_id=1120394871]
+position = Vector2(825, 540)
+shape = SubResource("RectangleShape2D_escritorio")
+
+[node name="Line2D" type="Line2D" parent="AreaEscritorio" unique_id=1120394872]
+position = Vector2(239.09045, 308.00003)
+scale = Vector2(0.7435889, 0.17449665)
+points = PackedVector2Array(893, 377, 966.8104, 383.96143, 966.8104, 521.49976, 893, 512)
+closed = true
+width = 1.5
+default_color = Color(0.95, 0.95, 1, 0.9)
+
+[node name="AreaBaul" type="Area2D" parent="." unique_id=1120394895]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaBaul" unique_id=1120394896]
+position = Vector2(500, 485)
+shape = SubResource("RectangleShape2D_baul")
+
+[node name="Line2D" type="Line2D" parent="AreaBaul" unique_id=1120394897]
+z_index = 1
+points = PackedVector2Array(409, 391, 530, 381, 567, 391, 566, 459, 486, 460, 465, 449, 446, 445, 422, 440, 409, 436)
+closed = true
+width = 1.5
+default_color = Color(0.95, 0.95, 1, 0.9)
+
+[node name="EscenaCandado" parent="." unique_id=1120394898 instance=ExtResource("12_candado")]
+
+[node name="VistaBaulAbierto" parent="." unique_id=1120394899 instance=ExtResource("13_baul_abierto")]
